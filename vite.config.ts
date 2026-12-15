@@ -50,6 +50,10 @@ export default defineConfig({
     },
   },
 
+  server: {
+    allowedHosts: ['sb-4d6zit18clss.vercel.run'],
+  },
+
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],
 })
