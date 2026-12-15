@@ -1,269 +1,205 @@
-import { useState } from "react";
-import { motion } from "motion/react";
-import { Mail, Phone, MapPin, Github, Linkedin, Send, MessageSquare, Sparkles } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Github, Linkedin, Mail, MapPin, Phone, Send, type LucideIcon } from "lucide-react";
+import { profile } from "../data/profile";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
+
+type Fields = { name: string; email: string; subject: string; message: string };
+type Errors = Partial<Record<keyof Fields, string>>;
+
+const empty: Fields = { name: "", email: "", subject: "", message: "" };
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function validate(f: Fields): Errors {
+  const e: Errors = {};
+  const name = f.name.trim();
+  const subject = f.subject.trim();
+  const message = f.message.trim();
+  if (name.length < 2) e.name = "Please enter your name (at least 2 characters).";
+  else if (name.length > 80) e.name = "Name must be 80 characters or fewer.";
+  if (!EMAIL_RE.test(f.email.trim())) e.email = "Please enter a valid email address.";
+  if (subject.length < 3) e.subject = "Please add a subject (at least 3 characters).";
+  else if (subject.length > 120) e.subject = "Subject must be 120 characters or fewer.";
+  if (message.length < 10) e.message = "Please write a message of at least 10 characters.";
+  else if (message.length > 2000) e.message = "Message must be 2000 characters or fewer.";
+  return e;
+}
+
+const contactItems: { icon: LucideIcon; label: string; value: string; href?: string; external?: boolean }[] = [
+  { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+  { icon: Phone, label: "Phone", value: profile.phone, href: profile.phoneHref },
+  { icon: MapPin, label: "Location", value: profile.location },
+  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/bhargav-d-kacha", href: profile.linkedin, external: true },
+  { icon: Github, label: "GitHub", value: "github.com/bhargav-d-kacha", href: profile.github, external: true },
+];
 
 export function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [fields, setFields] = useState<Fields>(empty);
+  const [errors, setErrors] = useState<Errors>({});
+  const [opened, setOpened] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSent(true);
-    setTimeout(() => setSent(false), 4000);
-    setForm({ name: "", email: "", message: "" });
+  const update = (key: keyof Fields) => (value: string) => {
+    setFields((f) => ({ ...f, [key]: value }));
+    if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
   };
 
-  const contactItems = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "bhargav.d.kacha@gmail.com",
-      href: "mailto:bhargav.d.kacha@gmail.com",
-      color: "#a855f7",
-      glow: "rgba(168,85,247,0.2)",
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: "+91 9512172028",
-      href: "tel:9512172028",
-      color: "#3b82f6",
-      glow: "rgba(59,130,246,0.2)",
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: "Ahmedabad, Gujarat, India",
-      href: null,
-      color: "#10b981",
-      glow: "rgba(16,185,129,0.2)",
-    },
-  ];
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const result = validate(fields);
+    setErrors(result);
+    const firstInvalid = (Object.keys(result) as (keyof Fields)[])[0];
+    if (firstInvalid) {
+      document.getElementById(`contact-${firstInvalid}`)?.focus();
+      return;
+    }
+    const body = `${fields.message.trim()}\n\n— ${fields.name.trim()}\n${fields.email.trim()}`;
+    const href = `mailto:${profile.email}?subject=${encodeURIComponent(fields.subject.trim())}&body=${encodeURIComponent(body)}`;
+    window.location.href = href;
+    setOpened(true);
+  };
 
   return (
-    <section id="contact" className="py-28 px-6 relative overflow-hidden" style={{ background: "#07070f" }}>
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
+    <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-16 bg-background py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <SectionHeading
+          id="contact-heading"
+          eyebrow="Contact"
+          title="Let's Connect"
+          description="Have an interesting project, a technical challenge, or an opportunity to discuss? I'd be happy to connect."
+        />
 
-      {/* Background radial */}
-      <div
-        className="absolute bottom-0 right-0 w-96 h-96 pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%)" }}
-      />
-
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-20"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-sm mb-6">
-            <MessageSquare className="w-4 h-4" />
-            Let's Connect
-          </div>
-          <h2 className="text-5xl md:text-6xl font-black text-white mb-4">
-            Get In{" "}
-            <span
-              className="text-transparent bg-clip-text"
-              style={{ backgroundImage: "linear-gradient(135deg, #a78bfa, #38bdf8)" }}
-            >
-              Touch
-            </span>
-          </h2>
-          <p className="text-gray-500 text-lg max-w-xl mx-auto">
-            Open to freelance projects, full-time roles, and exciting collaborations. Let's build something great together.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
-          {/* Left: Contact info */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-2 space-y-5"
-          >
-            <div
-              className="rounded-2xl p-6 mb-8 border border-white/5"
-              style={{ background: "rgba(255,255,255,0.02)" }}
-            >
-              <div className="flex items-center gap-2 mb-3">
-                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                <span className="text-green-400 text-sm font-semibold">Available for opportunities</span>
-              </div>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                I'm currently open to new opportunities — full-time, freelance, or contract. Feel free to reach out!
-              </p>
-            </div>
-
-            {contactItems.map((item) => (
-              <motion.div
-                key={item.label}
-                whileHover={{ x: 4 }}
-              >
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    className="flex items-center gap-4 group"
-                  >
-                    <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300"
-                      style={{
-                        backgroundColor: `${item.color}15`,
-                        boxShadow: `0 0 0 1px ${item.color}30`,
-                      }}
-                    >
-                      <item.icon className="w-5 h-5" style={{ color: item.color }} />
-                    </div>
-                    <div>
-                      <div className="text-xs text-gray-600 mb-0.5 uppercase tracking-wider">{item.label}</div>
-                      <div className="text-gray-300 group-hover:text-white transition-colors text-sm">{item.value}</div>
-                    </div>
-                  </a>
-                ) : (
-                  <div className="flex items-center gap-4">
-                    <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                      style={{
-                        backgroundColor: `${item.color}15`,
-                        boxShadow: `0 0 0 1px ${item.color}30`,
-                      }}
-                    >
-                      <item.icon className="w-5 h-5" style={{ color: item.color }} />
-                    </div>
-                    <div>
-                      <div className="text-xs text-gray-600 mb-0.5 uppercase tracking-wider">{item.label}</div>
-                      <div className="text-gray-300 text-sm">{item.value}</div>
-                    </div>
+        <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          <Reveal>
+            <ul className="flex flex-col divide-y divide-border rounded-xl border border-border">
+              {contactItems.map(({ icon: Icon, label, value, href, external }) => (
+                <li key={label} className="flex items-center gap-4 p-5">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
+                    <Icon className="size-[18px]" aria-hidden="true" />
+                  </span>
+                  <div className="flex min-w-0 flex-col">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</span>
+                    {href ? (
+                      <a
+                        href={href}
+                        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="link-underline self-start break-all text-[15px] font-medium text-navy hover:text-primary"
+                      >
+                        {value}
+                        {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+                      </a>
+                    ) : (
+                      <span className="text-[15px] font-medium text-navy">{value}</span>
+                    )}
                   </div>
-                )}
-              </motion.div>
-            ))}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
 
-            {/* Social links */}
-            <div className="pt-6 border-t border-white/5">
-              <p className="text-gray-600 text-xs uppercase tracking-widest mb-4">Find me on</p>
-              <div className="flex gap-3">
-                {[
-                  { icon: Github, href: "https://github.com/bhargavdkacha", label: "GitHub", color: "#e2e8f0" },
-                  { icon: Linkedin, href: "https://linkedin.com/in/bhargavdkacha", label: "LinkedIn", color: "#0ea5e9" },
-                ].map((social) => (
-                  <motion.a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/10 text-gray-400 hover:text-white hover:border-white/20 transition-all text-sm"
-                  >
-                    <social.icon className="w-4 h-4" />
-                    {social.label}
-                  </motion.a>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Right: Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-3"
-          >
-            <div
-              className="rounded-2xl p-8 border border-white/5 relative overflow-hidden"
-              style={{ background: "rgba(255,255,255,0.03)" }}
+          <Reveal delay={0.08}>
+            <form
+              noValidate
+              onSubmit={onSubmit}
+              aria-describedby="contact-form-note"
+              className="flex flex-col gap-5 rounded-xl border border-border bg-surface p-6 md:p-8"
             >
-              <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-violet-600 to-cyan-500 opacity-60" />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <Field id="name" label="Name" value={fields.name} error={errors.name} onChange={update("name")} autoComplete="name" />
+                <Field
+                  id="email"
+                  label="Email"
+                  type="email"
+                  value={fields.email}
+                  error={errors.email}
+                  onChange={update("email")}
+                  autoComplete="email"
+                />
+              </div>
+              <Field id="subject" label="Subject" value={fields.subject} error={errors.subject} onChange={update("subject")} />
+              <Field
+                id="message"
+                label="Message"
+                multiline
+                value={fields.message}
+                error={errors.message}
+                onChange={update("message")}
+              />
 
-              <h3 className="text-white font-bold text-2xl mb-2">Send a Message</h3>
-              <p className="text-gray-500 text-sm mb-8">Fill out the form and I'll get back to you within 24 hours.</p>
-
-              {sent ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex flex-col items-center justify-center py-16 text-center"
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <p id="contact-form-note" className="text-sm leading-relaxed text-muted-foreground sm:max-w-xs">
+                  Sending opens your email app with this message addressed to me.
+                </p>
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-soft transition-all hover:-translate-y-0.5 hover:bg-accent-foreground hover:shadow-lift"
                 >
-                  <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mb-4">
-                    <Sparkles className="w-8 h-8 text-green-400" />
-                  </div>
-                  <h4 className="text-white font-bold text-xl mb-2">Message Sent!</h4>
-                  <p className="text-gray-400 text-sm">Thanks for reaching out. I'll get back to you soon.</p>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-gray-500 text-xs uppercase tracking-wider mb-2">Your Name</label>
-                      <input
-                        type="text"
-                        placeholder="John Doe"
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        required
-                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-violet-500/60 focus:bg-white/8 transition-all text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-gray-500 text-xs uppercase tracking-wider mb-2">Email Address</label>
-                      <input
-                        type="email"
-                        placeholder="john@example.com"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        required
-                        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-violet-500/60 transition-all text-sm"
-                      />
-                    </div>
-                  </div>
+                  <Send className="size-4" aria-hidden="true" />
+                  Send Message
+                </button>
+              </div>
 
-                  <div>
-                    <label className="block text-gray-500 text-xs uppercase tracking-wider mb-2">Message</label>
-                    <textarea
-                      rows={5}
-                      placeholder="Tell me about your project..."
-                      value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      required
-                      className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-violet-500/60 transition-all resize-none text-sm"
-                    />
-                  </div>
-
-                  <motion.button
-                    type="submit"
-                    whileHover={{ scale: 1.02, boxShadow: "0 20px 40px rgba(124,58,237,0.4)" }}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full py-4 rounded-xl text-white font-bold flex items-center justify-center gap-2"
-                    style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)" }}
-                  >
-                    <Send className="w-5 h-5" />
-                    Send Message
-                  </motion.button>
-                </form>
-              )}
-            </div>
-          </motion.div>
+              <div aria-live="polite">
+                {opened ? (
+                  <p className="rounded-lg border border-border bg-background p-4 text-sm leading-relaxed text-foreground">
+                    Your email app should now be open with the message ready to send. If nothing opened, email me
+                    directly at{" "}
+                    <a href={`mailto:${profile.email}`} className="font-medium text-primary underline underline-offset-2">
+                      {profile.email}
+                    </a>
+                    .
+                  </p>
+                ) : null}
+              </div>
+            </form>
+          </Reveal>
         </div>
-
-        {/* Footer */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-center mt-20 pt-8 border-t border-white/5"
-        >
-          <p className="text-gray-600 text-sm">
-            © 2026 <span className="text-gray-400">Bhargav D Kacha</span>. Crafted with passion & precision.
-          </p>
-        </motion.div>
       </div>
     </section>
+  );
+}
+
+type FieldProps = {
+  id: keyof Fields;
+  label: string;
+  value: string;
+  error?: string;
+  onChange: (value: string) => void;
+  type?: string;
+  multiline?: boolean;
+  autoComplete?: string;
+};
+
+function Field({ id, label, value, error, onChange, type = "text", multiline, autoComplete }: FieldProps) {
+  const inputId = `contact-${id}`;
+  const errorId = `${inputId}-error`;
+  const className = `w-full rounded-lg border bg-input-background px-3.5 py-2.5 text-[15px] text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 ${
+    error ? "border-destructive" : "border-input"
+  }`;
+  const shared = {
+    id: inputId,
+    name: id,
+    value,
+    required: true,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": error ? errorId : undefined,
+    className,
+  };
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={inputId} className="text-sm font-medium text-navy">
+        {label}
+      </label>
+      {multiline ? (
+        <textarea {...shared} rows={6} maxLength={2000} onChange={(e) => onChange(e.target.value)} className={`${className} resize-y`} />
+      ) : (
+        <input {...shared} type={type} autoComplete={autoComplete} onChange={(e) => onChange(e.target.value)} />
+      )}
+      {error ? (
+        <p id={errorId} className="text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
+    </div>
   );
 }

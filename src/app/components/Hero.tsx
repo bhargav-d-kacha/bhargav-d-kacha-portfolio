@@ -1,231 +1,137 @@
-import { useState, useEffect } from "react";
 import { motion } from "motion/react";
-import { ArrowDown, Github, Mail, Phone, MapPin, Download } from "lucide-react";
+import { ArrowRight, BadgeCheck, Briefcase, Code2, Download, Layers, Mail, MapPin } from "lucide-react";
+import { profile } from "../data/profile";
+import { CodeCard } from "./CodeCard";
 
-const roles = [
-  "Sr. Software Developer",
-  "Laravel Specialist",
-  "Next.js Developer",
-  "Full-Stack Engineer",
-  "Vue.js Developer",
+const headline = "Building Scalable Web Applications & Reliable Backend Systems.";
+
+const highlights = [
+  { icon: Briefcase, label: "7+ Years of Experience" },
+  { icon: BadgeCheck, label: "Senior Software Developer" },
+  { icon: Code2, label: "Laravel & PHP Specialist" },
+  { icon: Layers, label: "Full-Stack Development" },
 ];
 
-const stats = [
-  { value: "7+", label: "Years Experience" },
-  { value: "15+", label: "Projects Delivered" },
-  { value: "4", label: "Companies" },
-  { value: "10+", label: "Technologies" },
-];
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [typing, setTyping] = useState(true);
-
-  useEffect(() => {
-    let timeout: ReturnType<typeof setTimeout>;
-    const current = roles[roleIndex];
-    if (typing) {
-      if (displayed.length < current.length) {
-        timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 60);
-      } else {
-        timeout = setTimeout(() => setTyping(false), 2000);
-      }
-    } else {
-      if (displayed.length > 0) {
-        timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 30);
-      } else {
-        setRoleIndex((i) => (i + 1) % roles.length);
-        setTyping(true);
-      }
-    }
-    return () => clearTimeout(timeout);
-  }, [displayed, typing, roleIndex]);
+  const words = headline.split(" ");
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      style={{ background: "linear-gradient(135deg, #0a0a1a 0%, #0f0a2e 40%, #0a0a1a 100%)" }}
-    >
-      {/* Animated grid background */}
+    <section id="top" aria-labelledby="hero-heading" className="relative overflow-hidden bg-surface">
       <div
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage: `linear-gradient(rgba(139,92,246,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,0.3) 1px, transparent 1px)`,
-          backgroundSize: "50px 50px",
-        }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 [background-image:linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)] opacity-60"
       />
-
-      {/* Radial glow */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div
-          className="w-[600px] h-[600px] rounded-full opacity-20"
-          style={{ background: "radial-gradient(circle, #7c3aed 0%, transparent 70%)" }}
-        />
-      </div>
-
-      {/* Animated blobs */}
-      <div className="absolute top-1/4 left-10 w-64 h-64 bg-violet-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob" />
-      <div className="absolute bottom-1/4 right-10 w-64 h-64 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000" />
-      <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-pink-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-4000" />
-
-      {/* Floating particles */}
-      {[...Array(20)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute rounded-full bg-violet-400"
-          style={{
-            width: Math.random() * 4 + 1,
-            height: Math.random() * 4 + 1,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            opacity: 0.2 + Math.random() * 0.4,
-          }}
-          animate={{ y: [0, -20, 0], opacity: [0.2, 0.6, 0.2] }}
-          transition={{ duration: 3 + Math.random() * 4, repeat: Infinity, delay: Math.random() * 3 }}
-        />
-      ))}
-
-      <div className="relative z-10 text-center px-6 max-w-6xl mx-auto pt-24">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-sm mb-8"
-        >
-          <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-          Available for new opportunities
-        </motion.div>
-
-        {/* Name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-6xl md:text-8xl lg:text-9xl font-black text-white mb-4 tracking-tight"
-        >
-          Bhargav{" "}
-          <span
-            className="text-transparent bg-clip-text"
-            style={{ backgroundImage: "linear-gradient(135deg, #a78bfa, #818cf8, #38bdf8)" }}
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="flex flex-col gap-7">
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease }}
+            className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-primary"
           >
-            Kacha
-          </span>
-        </motion.h1>
+            <span aria-hidden="true" className="h-px w-8 bg-primary" />
+            {"Hello, I'm Bhargav Kacha"}
+          </motion.p>
 
-        {/* Typing role */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="text-2xl md:text-3xl text-gray-300 mb-6 h-10 flex items-center justify-center gap-1"
-        >
-          <span>{displayed}</span>
-          <span className="w-0.5 h-7 bg-violet-400 animate-pulse inline-block" />
-        </motion.div>
-
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          className="text-lg text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed"
-        >
-          Full-stack developer with <span className="text-violet-300">7+ years</span> of experience crafting scalable,
-          high-performance web applications with Laravel, Next.js, Vue.js & more.
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-          className="flex flex-wrap gap-4 justify-center mb-16"
-        >
-          <motion.a
-            href="mailto:bhargav.d.kacha@gmail.com"
-            whileHover={{ scale: 1.05, boxShadow: "0 20px 40px rgba(124,58,237,0.4)" }}
-            whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-2 px-8 py-4 rounded-xl text-white font-medium"
-            style={{ background: "linear-gradient(135deg, #7c3aed, #4f46e5)" }}
+          <h1
+            id="hero-heading"
+            className="text-4xl font-extrabold leading-tight text-balance sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]"
           >
-            <Mail className="w-5 h-5" />
-            Let's Work Together
-          </motion.a>
-          <motion.a
-            href="tel:9512172028"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-2 px-8 py-4 rounded-xl text-white border border-white/20 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all"
-          >
-            <Phone className="w-5 h-5" />
-            +91 95121 72028
-          </motion.a>
-          <motion.a
-            href="https://github.com/bhargavdkacha"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-2 px-8 py-4 rounded-xl text-white border border-white/20 bg-white/5 backdrop-blur-sm hover:bg-white/10 transition-all"
-          >
-            <Github className="w-5 h-5" />
-            GitHub
-          </motion.a>
-        </motion.div>
-
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 0.8 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto"
-        >
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1.1 + i * 0.1 }}
-              whileHover={{ scale: 1.05, y: -4 }}
-              className="rounded-2xl p-5 text-center border border-white/10 bg-white/5 backdrop-blur-sm cursor-default"
-            >
-              <div
-                className="text-3xl font-black mb-1 text-transparent bg-clip-text"
-                style={{ backgroundImage: "linear-gradient(135deg, #a78bfa, #38bdf8)" }}
+            <span className="sr-only">Bhargav D. Kacha, Senior Laravel Developer. </span>
+            {words.map((word, i) => (
+              <motion.span
+                key={`${word}-${i}`}
+                className="inline-block"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.1 + i * 0.05, ease }}
               >
-                {stat.value}
-              </div>
-              <div className="text-xs text-gray-500 uppercase tracking-widest">{stat.label}</div>
-            </motion.div>
-          ))}
-        </motion.div>
+                {word}
+                {i < words.length - 1 ? "\u00A0" : ""}
+              </motion.span>
+            ))}
+          </h1>
 
-        {/* Location */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.55, ease }}
+            className="flex max-w-xl flex-col gap-4 text-base leading-relaxed text-muted-foreground md:text-lg"
+          >
+            <p>
+              {
+                "I'm a Senior Laravel Developer with 7+ years of experience building, maintaining, and improving web applications. My primary expertise is PHP and Laravel, with hands-on experience across modern frontend technologies, backend architecture, database optimization, APIs, and cloud infrastructure."
+              }
+            </p>
+            <p>
+              I enjoy solving complex engineering problems, writing maintainable code, and building software that works
+              reliably in real-world environments.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.7, ease }}
+            className="flex flex-wrap gap-3"
+          >
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-soft transition-all hover:-translate-y-0.5 hover:bg-accent-foreground hover:shadow-lift"
+            >
+              Explore My Work
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </a>
+            <a
+              href={profile.resumeUrl}
+              download={profile.resumeFileName}
+              className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-5 py-3 text-sm font-semibold text-navy transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-soft"
+            >
+              <Download className="size-4" aria-hidden="true" />
+              Download Resume
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-navy transition-colors hover:text-primary"
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              Contact Me
+            </a>
+          </motion.div>
+
+          <motion.ul
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.85 }}
+            className="grid grid-cols-1 gap-x-6 gap-y-3 border-t border-border pt-6 sm:grid-cols-2"
+            aria-label="Professional highlights"
+          >
+            {highlights.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-3 text-sm font-medium text-navy">
+                <span className="flex size-8 items-center justify-center rounded-md bg-accent text-primary">
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                {label}
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.4 }}
-          className="flex items-center justify-center gap-2 text-gray-500 text-sm mt-8"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.35, ease }}
+          className="flex flex-col gap-4"
         >
-          <MapPin className="w-4 h-4 text-violet-400" />
-          Ahmedabad, Gujarat, India
+          <CodeCard />
+          <p className="flex items-center gap-2 self-end text-sm text-muted-foreground">
+            <MapPin className="size-4 text-primary" aria-hidden="true" />
+            Based in {profile.location}
+          </p>
         </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-      >
-        <div className="flex flex-col items-center gap-2 text-gray-600">
-          <span className="text-xs uppercase tracking-widest">Scroll</span>
-          <ArrowDown className="w-5 h-5" />
-        </div>
-      </motion.div>
     </section>
   );
 }
