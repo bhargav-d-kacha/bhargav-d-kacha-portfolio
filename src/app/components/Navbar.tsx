@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Download, Menu, X } from "lucide-react";
 import { navItems, profile } from "../data/profile";
@@ -7,6 +7,16 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
+  // A scroll started while the menu's exit animation runs gets cancelled, so wait for the exit to finish.
+  const pendingTarget = useRef<string | null>(null);
+
+  const scrollToPendingTarget = () => {
+    const id = pendingTarget.current;
+    pendingTarget.current = null;
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView();
+    history.pushState(null, "", `#${id}`);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -89,7 +99,7 @@ export function Navbar() {
         </div>
       </nav>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={scrollToPendingTarget}>
         {open ? (
           <motion.div
             id="mobile-menu"
@@ -104,7 +114,11 @@ export function Navbar() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    onClick={() => setOpen(false)}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      pendingTarget.current = item.id;
+                      setOpen(false);
+                    }}
                     className={`block rounded-lg px-3 py-3 text-base font-medium transition-colors hover:bg-surface ${
                       active === item.id ? "text-primary" : "text-navy"
                     }`}
