@@ -1,21 +1,40 @@
-import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
-import { Skills } from "./components/Skills";
-import { Experience } from "./components/Experience";
-import { Projects } from "./components/Projects";
-import { Education } from "./components/Education";
-import { Contact } from "./components/Contact";
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone, Download, Menu, X } from "lucide-react";
+import { useState } from "react";
+import resumeUrl from "../CV/CV_Bhargav_D_Kacha_Sr_Software_Developer.pdf?url";
+
+const skills = {
+  "Backend & Frameworks": "PHP, Core PHP, Laravel, CodeIgniter, Symfony, WordPress, NestJS, Node.js, Python, MVC Architecture, Laravel Reverb, WebSockets, Laravel Queues, Laravel Horizon, Laravel Clockwork",
+  "Frontend Technologies": "React.js, Next.js, Vue.js 3 (Composition API), Redux, Pinia, JavaScript (ES6+), jQuery, HTML5, CSS3, AJAX, JSON",
+  "Database, Caching & Performance": "MySQL, PostgreSQL, Redis, Cache-Aside, event-driven cache invalidation, relational database design, schema modeling, indexing, N+1 query optimization, transactions, lockForUpdate(), idempotency",
+  "Cloud & AWS/Azure": "AWS EC2, S3, RDS, IAM, CloudWatch, Microsoft Azure, cloud deployment automation, Nginx, Apache, Supervisor, environment and storage management",
+  "APIs & Integrations": "RESTful APIs, webhooks, OAuth2, JWT, Stripe, Amazon Selling Partner API (SP-API), Facebook Graph API, Google Analytics API, Sumsub KYC API",
+  "Tools, Testing & Engineering": "Git, GitLab, Bitbucket, Docker, Kubernetes (foundational), CI/CD, PHPUnit, Jira, ClickUp, Trello, Notion, Agile/Scrum, SOLID, design patterns, DRY, KISS, YAGNI, clean code, mentoring, Cursor AI, AGENT.md, SKILL.md",
+};
+const jobs = [
+  ["EsparkBiz Technologies Pvt. Ltd.", "Senior Software Developer", "Ahmedabad, Gujarat · February 2025 – Present", "Architect and maintain the GW Electric platform with Core PHP, Laravel, and MySQL. Direct an AI-assisted migration of core workflows to React, NestJS, and PostgreSQL. Design APIs and transactional schemas; manage AWS and Azure infrastructure, CI/CD, queue workers, and technical reviews."],
+  ["Kudosintech Software Pvt. Ltd.", "Senior Software Developer", "Ahmedabad, Gujarat · May 2023 – January 2025", "Built Laravel and Next.js applications, REST APIs, and asynchronous jobs. Worked across event ticketing, real-time project management, and business workflows. Improved data access with MySQL indexing and Redis caching; configured AWS and deployment pipelines."],
+  ["Cypherox Technologies", "Laravel Developer", "Rajkot, Gujarat · June 2021 – April 2023", "Developed and maintained production applications using Laravel, Symfony, and WordPress, including custom modules, REST APIs, and third-party integrations."],
+  ["Hashcrypt Technologies", "Software Developer", "Rajkot, Gujarat · April 2019 – May 2021", "Built and supported applications using Core PHP, Laravel, and CodeIgniter, with feature development, debugging, SQL tuning, and application maintenance."],
+];
+const projects = [
+  ["GW Electric", "Production platform for residential, commercial, and industrial electrical customers. Architecture, application maintenance, APIs, and migration work.", "Core PHP · Laravel · MySQL · PostgreSQL · React · NestJS", "https://gweusa.com/"],
+  ["Ontour Tickets – Event Ticketing and Booking Platform", "Organizer and vendor workflows for events, ticket inventory, bookings, orders, cancellations, and refunds. Integrated Stripe and used transactions, row locking, idempotency, Redis, and Horizon.", "Laravel · Next.js · MySQL · Redis · Stripe · Horizon"],
+  ["Task Management System – Trello & Asana Clone", "Collaborative projects with Kanban boards, task assignment, status tracking, and real-time board updates.", "Laravel 11 · Next.js · React · Redux · Reverb · WebSockets · Redis"],
+  ["Profitzon Panel", "Marketplace automation for product collection, pricing, fee calculation, allocation, and order management.", "Laravel · Python · MySQL · Amazon Seller Partner API"],
+  ["Digital Marketing Analytics Platform", "Campaign management and analytics workflows integrating advertising and measurement APIs.", "Laravel · Facebook Graph API · Google Analytics API"],
+  ["E-Commerce Platform – Product and Order Management", "Product catalog, taxonomy, cart, checkout, and order workflows with reusable Vue components and Pinia state management.", "Laravel 9 · Vue.js 3 Composition API · Pinia · MySQL"],
+];
+const expertise = ["Backend Application Architecture", "RESTful API Development", "Database Design & Optimization", "Third-Party API Integrations", "Asynchronous Queue Processing", "Redis Caching", "Cloud Infrastructure & Deployment", "Real-Time Applications", "System Design", "Legacy Application Maintenance", "Code Reviews & Mentoring"];
+function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) { return <div className="section-title"><span>{eyebrow}</span><h2>{title}</h2></div>; }
 
 export default function App() {
-  return (
-    <div className="min-h-screen" style={{ background: "#07070f" }}>
-      <Navbar />
-      <Hero />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Education />
-      <Contact />
-    </div>
-  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  return <><div className="scroll-progress" aria-hidden="true"/><header className="nav"><a className="brand" href="#top" aria-label="Bhargav D. Kacha home">Bhargav D. Kacha</a><nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation"><a onClick={()=>setMenuOpen(false)} href="#about">About</a><a onClick={()=>setMenuOpen(false)} href="#experience">Experience</a><a onClick={()=>setMenuOpen(false)} href="#projects">Projects</a><a onClick={()=>setMenuOpen(false)} href="#contact">Contact</a><a className="mobile-contact" href="mailto:bhargav.d.kacha@gmail.com">Let’s talk <ArrowUpRight size={16}/></a></nav><a className="nav-cta desktop-contact" href="mailto:bhargav.d.kacha@gmail.com">Let’s talk <ArrowUpRight size={16}/></a><button className="menu-toggle" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen ? <X size={21}/> : <Menu size={21}/>}</button></header>
+    <main id="top"><section className="hero wrap"><div className="hero-copy"><p className="eyebrow"><i/> SENIOR SOFTWARE DEVELOPER · AHMEDABAD, INDIA</p><h1>Bhargav D. Kacha</h1><h2 className="hero-role">Senior Full Stack Developer | PHP | Laravel | MySQL | PostgreSQL | REST API Development</h2><p className="hero-statement">Building scalable web applications and reliable backend systems.</p><p className="lead">Senior Laravel Developer with 7+ years of experience architecting, developing, and maintaining scalable web applications using PHP, Laravel, MySQL, and PostgreSQL, alongside production experience with CodeIgniter, Symfony, React, Next.js, NestJS, and Vue 3. My work includes system design, RESTful APIs, integrations, queue processing, Redis caching, database optimization, and AWS and Azure deployments.</p><p className="lead second">Experienced across e-commerce, event ticketing, marketplace automation, and project management, with a focus on maintainable software and dependable production systems.</p><div className="actions"><a className="button primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="button secondary" href={resumeUrl} download="Bhargav_D_Kacha_Sr_Software_Developer.pdf"><Download size={16}/> Download resume</a></div><div className="hero-meta"><span><MapPin size={15}/> Ahmedabad, India</span><span><b>7+</b> years experience</span><span>Senior Software Developer</span></div></div><aside className="hero-card"><p className="card-name">Bhargav D. Kacha</p><p className="card-label">CURRENTLY</p><h2>Senior Software Developer</h2><p>EsparkBiz Technologies Pvt. Ltd.</p><div className="card-rule"/><p className="card-label">FOCUS AREAS</p><div className="chips"><span>Laravel</span><span>PHP</span><span>System design</span><span>Full stack</span></div><a href="mailto:bhargav.d.kacha@gmail.com" className="card-link">Open to a conversation <ArrowUpRight size={16}/></a></aside></section>
+    <section id="about" className="section wrap"><SectionTitle eyebrow="A LITTLE ABOUT ME" title="Thoughtful engineering, built to last."/><div className="about-grid"><p className="about-text">I’m a software developer based in Ahmedabad, Gujarat, with over 7 years of professional experience in web application development. I specialize in PHP and Laravel, with experience in CodeIgniter, Symfony, React, Next.js, NestJS, and Vue 3.<br/><br/>I’ve worked on e-commerce platforms, event ticketing systems, marketplace automation, fleet management, and project management solutions. My work spans backend architecture, APIs, database design, integrations, asynchronous processing, performance optimization, and cloud deployments.</p><div className="skill-grid">{Object.entries(skills).map(([k,v])=><article className="skill-card" key={k}><h3>{k}</h3><p>{v}</p></article>)}</div></div></section>
+    <section id="experience" className="section tinted"><div className="wrap"><SectionTitle eyebrow="CAREER" title="Experience that compounds."/><div className="timeline">{jobs.map(([company,title,date,desc])=><article className="job" key={company}><div className="job-date">{date}</div><div><h3>{title}</h3><h4>{company}</h4><p>{desc}</p></div></article>)}</div></div></section>
+    <section id="projects" className="section wrap"><SectionTitle eyebrow="SELECTED WORK" title="Projects with real-world purpose."/><div className="project-grid">{projects.map(([name,desc,tech,url],i)=><article className="project" key={name}><div className="project-top"><span>0{i+1}</span>{url&&<a href={url} target="_blank" rel="noreferrer" aria-label={`Visit ${name}`}><ArrowUpRight size={18}/></a>}</div><h3>{name}</h3><p>{desc}</p><div className="project-tech">{tech}</div></article>)}</div></section>
+    <section className="section tinted"><div className="wrap"><SectionTitle eyebrow="HOW I HELP" title="Engineering expertise."/><div className="expertise">{expertise.map((x,i)=><div key={x}><span>{String(i+1).padStart(2,"0")}</span>{x}</div>)}</div></div></section>
+    <section className="section wrap education"><div><SectionTitle eyebrow="EDUCATION" title="A foundation in technology."/><p><b>Bachelor of Engineering in Information Technology</b><br/>LE College, Morbi · CGPA 7.3</p></div><div className="edu-small"><p><b>Higher Secondary Certificate (HSC)</b><br/>Shree S V Virani High School (GSEB) · 65%</p><p><b>Secondary School Certificate (SSC)</b><br/>Om Vidhyalay (GSEB) · 78%</p></div></section>
+    <section id="contact" className="contact"><div className="wrap contact-inner"><div><p className="eyebrow">LET’S CONNECT</p><h2>Have a project or<br/>a challenge in mind?</h2><p>I’d be happy to connect about an interesting project, a technical challenge, or an opportunity.</p></div><div className="contact-links"><a href="mailto:bhargav.d.kacha@gmail.com"><Mail size={18}/> bhargav.d.kacha@gmail.com</a><a href="tel:+919512172028"><Phone size={18}/> +91 9512172028</a><span><MapPin size={18}/> Ahmedabad, Gujarat, India</span><a href="https://linkedin.com/in/bhargav-d-kacha" target="_blank" rel="noreferrer"><Linkedin size={18}/> LinkedIn <ArrowUpRight size={15}/></a><a href="https://github.com/bhargav-d-kacha" target="_blank" rel="noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={15}/></a></div></div><footer className="wrap"><span>© {new Date().getFullYear()} Bhargav D. Kacha</span><a href="#top">Back to top ↑</a></footer></section></main></>;
 }
