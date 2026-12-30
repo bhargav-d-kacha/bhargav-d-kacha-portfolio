@@ -203,6 +203,7 @@ export default function App() {
                 <a href={person.phoneHref}>{person.phone}</a>
                 <a href={`mailto:${person.email}`}>{person.email}</a>
               </address>
+              <p className="available">{person.availability}</p>
               <div className="actions">
                 <a className="button primary" href={resumeUrl} download={RESUME_NAME}><Download size={18} aria-hidden="true" />Download resume (PDF)</a>
                 <a className="button" href="#projects">View projects</a>

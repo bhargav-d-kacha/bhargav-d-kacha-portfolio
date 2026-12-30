@@ -13,9 +13,11 @@ export const person = {
   title: "Senior Full-Stack Developer",
   stack: "PHP, Laravel, Node.js, NestJS, React.js, Next.js, Vue.js, Python, AWS, AI & RAG",
   location: "Ahmedabad, Gujarat, India",
+  availability: "Remote | Immediate Joiner",
   phone: "+91 9512172028",
   phoneHref: "tel:+919512172028",
   email: "bhargav.d.kacha@gmail.com",
+  portfolio: "https://bhargav-portfolio-self.vercel.app/",
   linkedin: "https://linkedin.com/in/bhargav-d-kacha",
   github: "https://github.com/bhargav-d-kacha",
 };
