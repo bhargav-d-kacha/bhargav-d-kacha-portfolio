@@ -1,40 +1,298 @@
-import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone, Download, Menu, X } from "lucide-react";
-import { useState } from "react";
-import resumeUrl from "../CV/CV_Bhargav_D_Kacha_Sr_Software_Developer.pdf?url";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { flushSync } from "react-dom";
+import {
+  ArrowUpRight, BrainCircuit, Cloud, Database, Download, FlaskConical, Github, GraduationCap, Linkedin, Mail, Menu,
+  MonitorSmartphone, Pause, Phone, Play, Plug, Server, X,
+} from "lucide-react";
+import resumeUrl from "../CV/Bhargav_D_Kacha_Senior_Full_Stack_Developer_Resume.pdf?url";
+import photo from "../assets/bhargav.webp";
+import { Highlights } from "./Highlights";
+import { Thumb } from "./Thumbs";
+import {
+  clientProjects, education, featuredProjects, jobs, moreProjects, person, skills, summary,
+  type Point, type Project,
+} from "./resume";
 
-const skills = {
-  "Backend & Frameworks": "PHP, Core PHP, Laravel, CodeIgniter, Symfony, WordPress, NestJS, Node.js, Python, MVC Architecture, Laravel Reverb, WebSockets, Laravel Queues, Laravel Horizon, Laravel Clockwork",
-  "Frontend Technologies": "React.js, Next.js, Vue.js 3 (Composition API), Redux, Pinia, JavaScript (ES6+), jQuery, HTML5, CSS3, AJAX, JSON",
-  "Database, Caching & Performance": "MySQL, PostgreSQL, Redis, Cache-Aside, event-driven cache invalidation, relational database design, schema modeling, indexing, N+1 query optimization, transactions, lockForUpdate(), idempotency",
-  "Cloud & AWS/Azure": "AWS EC2, S3, RDS, IAM, CloudWatch, Microsoft Azure, cloud deployment automation, Nginx, Apache, Supervisor, environment and storage management",
-  "APIs & Integrations": "RESTful APIs, webhooks, OAuth2, JWT, Stripe, Amazon Selling Partner API (SP-API), Facebook Graph API, Google Analytics API, Sumsub KYC API",
-  "Tools, Testing & Engineering": "Git, GitLab, Bitbucket, Docker, Kubernetes (foundational), CI/CD, PHPUnit, Jira, ClickUp, Trello, Notion, Agile/Scrum, SOLID, design patterns, DRY, KISS, YAGNI, clean code, mentoring, Cursor AI, AGENT.md, SKILL.md",
-};
-const jobs = [
-  ["EsparkBiz Technologies Pvt. Ltd.", "Senior Software Developer", "Ahmedabad, Gujarat · February 2025 – Present", "Architect and maintain the GW Electric platform with Core PHP, Laravel, and MySQL. Direct an AI-assisted migration of core workflows to React, NestJS, and PostgreSQL. Design APIs and transactional schemas; manage AWS and Azure infrastructure, CI/CD, queue workers, and technical reviews."],
-  ["Kudosintech Software Pvt. Ltd.", "Senior Software Developer", "Ahmedabad, Gujarat · May 2023 – January 2025", "Built Laravel and Next.js applications, REST APIs, and asynchronous jobs. Worked across event ticketing, real-time project management, and business workflows. Improved data access with MySQL indexing and Redis caching; configured AWS and deployment pipelines."],
-  ["Cypherox Technologies", "Laravel Developer", "Rajkot, Gujarat · June 2021 – April 2023", "Developed and maintained production applications using Laravel, Symfony, and WordPress, including custom modules, REST APIs, and third-party integrations."],
-  ["Hashcrypt Technologies", "Software Developer", "Rajkot, Gujarat · April 2019 – May 2021", "Built and supported applications using Core PHP, Laravel, and CodeIgniter, with feature development, debugging, SQL tuning, and application maintenance."],
-];
-const projects = [
-  ["GW Electric", "Production platform for residential, commercial, and industrial electrical customers. Architecture, application maintenance, APIs, and migration work.", "Core PHP · Laravel · MySQL · PostgreSQL · React · NestJS", "https://gweusa.com/"],
-  ["Ontour Tickets – Event Ticketing and Booking Platform", "Organizer and vendor workflows for events, ticket inventory, bookings, orders, cancellations, and refunds. Integrated Stripe and used transactions, row locking, idempotency, Redis, and Horizon.", "Laravel · Next.js · MySQL · Redis · Stripe · Horizon"],
-  ["Task Management System – Trello & Asana Clone", "Collaborative projects with Kanban boards, task assignment, status tracking, and real-time board updates.", "Laravel 11 · Next.js · React · Redux · Reverb · WebSockets · Redis"],
-  ["Profitzon Panel", "Marketplace automation for product collection, pricing, fee calculation, allocation, and order management.", "Laravel · Python · MySQL · Amazon Seller Partner API"],
-  ["Digital Marketing Analytics Platform", "Campaign management and analytics workflows integrating advertising and measurement APIs.", "Laravel · Facebook Graph API · Google Analytics API"],
-  ["E-Commerce Platform – Product and Order Management", "Product catalog, taxonomy, cart, checkout, and order workflows with reusable Vue components and Pinia state management.", "Laravel 9 · Vue.js 3 Composition API · Pinia · MySQL"],
-];
-const expertise = ["Backend Application Architecture", "RESTful API Development", "Database Design & Optimization", "Third-Party API Integrations", "Asynchronous Queue Processing", "Redis Caching", "Cloud Infrastructure & Deployment", "Real-Time Applications", "System Design", "Legacy Application Maintenance", "Code Reviews & Mentoring"];
-function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) { return <div className="section-title"><span>{eyebrow}</span><h2>{title}</h2></div>; }
+const RESUME_NAME = "Bhargav_D_Kacha_Senior_Full_Stack_Developer_Resume.pdf";
+const FILTERS = ["PHP", "Laravel", "Node.js", "NestJS", "React.js", "Next.js", "Vue.js", "Python", "PostgreSQL", "MySQL", "Redis", "AWS"];
+const LINKS = [["About", "#about"], ["Projects", "#projects"], ["Skills", "#skills"], ["Experience", "#experience"], ["Contact", "#contact"]];
+const SKILL_ICONS = [Server, MonitorSmartphone, BrainCircuit, Database, Cloud, Plug, FlaskConical];
+
+const uses = (project: Project, tech: string) => project.tech.some((t) => t.startsWith(tech));
+
+function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*.+?\*\*|==.+?==)/).map((part, i) => {
+        if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+        if (part.startsWith("==")) return <mark key={i}>{part.slice(2, -2)}</mark>;
+        return part;
+      })}
+    </>
+  );
+}
+
+// Tracks the section in view for the menu, and holds each highlight sweep
+// until it scrolls into view. Without JavaScript everything shows as finished.
+function useScrollEffects() {
+  const [current, setCurrent] = useState("");
+  const [atEnd, setAtEnd] = useState(false);
+  useEffect(() => {
+    const reveal = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        target.removeAttribute("data-wait");
+        reveal.unobserve(target);
+      }
+    }, { rootMargin: "0px 0px -18% 0px" });
+    document.querySelectorAll("mark, .job, .highlights li, .project, .skill, .section h2, .closing > section").forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.82) return;
+      el.setAttribute("data-wait", "");
+      reveal.observe(el);
+    });
+    const spy = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (isIntersecting) setCurrent(`#${target.id}`);
+        else setCurrent((c) => (c === `#${target.id}` ? "" : c));
+      }
+    }, { rootMargin: "-30% 0px -65% 0px" });
+    document.querySelectorAll("main section[id]").forEach((el) => spy.observe(el));
+    // The footer is too short to reach the band above, so it counts once mostly visible.
+    const end = new IntersectionObserver(([entry]) => setAtEnd(entry.isIntersecting), { threshold: 0.6 });
+    end.observe(document.getElementById("contact")!);
+    return () => { reveal.disconnect(); spy.disconnect(); end.disconnect(); };
+  }, []);
+  return atEnd ? "#contact" : current;
+}
+
+function Points({ items }: { items: Point[] }) {
+  return (
+    <ul className="points">
+      {items.map((p) => <li key={p.label}><strong className="label">{p.label}:</strong> <Rich text={p.text} /></li>)}
+    </ul>
+  );
+}
+
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Leans a card toward the mouse and moves its light. CSS does the drawing.
+function tilt(e: PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse") return;
+  const card = e.currentTarget;
+  card.dataset.mouse = "";
+  const box = card.getBoundingClientRect();
+  const x = (e.clientX - box.left) / box.width;
+  const y = (e.clientY - box.top) / box.height;
+  card.style.setProperty("--x", `${(x * 100).toFixed(1)}%`);
+  card.style.setProperty("--y", `${(y * 100).toFixed(1)}%`);
+  card.style.setProperty("--lean-x", `${((0.5 - y) * 5).toFixed(2)}deg`);
+  card.style.setProperty("--lean-y", `${((x - 0.5) * 6).toFixed(2)}deg`);
+}
+
+const ORBIT = ["PHP", "Laravel", "Node.js", "React.js", "Python", "Next.js", "NestJS", "Vue.js", "AWS"];
+
+// Labels come from CSS (data-label), so the technologies are not repeated in the page text.
+function Portrait() {
+  const [paused, setPaused] = useState(false);
+  return (
+    <div className={paused ? "portrait paused" : "portrait"}>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" pathLength="1" /></svg>
+      <div><img src={photo} width="760" height="906" alt="Portrait of Bhargav D Kacha" fetchPriority="high" /></div>
+      <span className="orbit" aria-hidden="true">
+        {ORBIT.map((label, i) => (
+          <span key={label} style={{ "--a": `${(i * 360) / ORBIT.length}deg` } as CSSProperties}><i data-label={label} /></span>
+        ))}
+      </span>
+      <button type="button" className="motion" onClick={() => setPaused(!paused)} aria-label={paused ? "Play orbit animation" : "Pause orbit animation"}>
+        {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+      </button>
+    </div>
+  );
+}
+
+function ProjectCard({ project, filter }: { project: Project; filter: string | null }) {
+  const [run, setRun] = useState(0); // a new key replays the drawing
+  const dimmed = filter !== null && !uses(project, filter);
+  return (
+    <article className={dimmed ? "project dimmed" : "project"} style={{ viewTransitionName: `card-${project.name.replace(/\W/g, "")}` } as CSSProperties}
+      onPointerEnter={() => setRun((n) => n + 1)} onPointerMove={tilt}>
+      <div className="shelf"><Thumb key={run} name={project.name} /></div>
+      <div className="project-body">
+        <h3>{project.name}: {project.kind}</h3>
+        <p className="tech">
+          {project.tech.map((t, i) => (
+            <span key={t}><span className={filter && t.startsWith(filter) ? "hit" : undefined}>{t}</span>{i < project.tech.length - 1 && ", "}</span>
+          ))}
+        </p>
+        <Points items={project.points} />
+        {(project.url || project.repo) && <p className="project-links">
+          {project.url && <a className="button primary" href={project.url} target="_blank" rel="noreferrer">{project.linkText}<ArrowUpRight size={17} aria-hidden="true" /></a>}
+          {project.repo && <> <a className="button" href={project.repo} target="_blank" rel="noreferrer"><Github size={17} aria-hidden="true" />Source code on GitHub</a></>}
+          {project.note && <span> ({project.note})</span>}
+        </p>}
+      </div>
+    </article>
+  );
+}
+
+// Counts up when first seen. The finished number is what is prerendered.
+function Years() {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const [value, setValue] = useState(7);
+  useEffect(() => {
+    if (reducedMotion()) return;
+    let timer = 0;
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      let n = 0;
+      setValue(0);
+      timer = window.setInterval(() => {
+        n += 1;
+        setValue(n);
+        if (n === 7) clearInterval(timer);
+      }, 150);
+    }, { threshold: 0.6 });
+    seen.observe(ref.current!);
+    return () => { seen.disconnect(); clearInterval(timer); };
+  }, []);
+  return <p className="years" ref={ref} aria-hidden="true">{value}+</p>;
+}
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  return <><div className="scroll-progress" aria-hidden="true"/><header className="nav"><a className="brand" href="#top" aria-label="Bhargav D. Kacha home">Bhargav D. Kacha</a><nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation"><a onClick={()=>setMenuOpen(false)} href="#about">About</a><a onClick={()=>setMenuOpen(false)} href="#experience">Experience</a><a onClick={()=>setMenuOpen(false)} href="#projects">Projects</a><a onClick={()=>setMenuOpen(false)} href="#contact">Contact</a><a className="mobile-contact" href="mailto:bhargav.d.kacha@gmail.com">Let’s talk <ArrowUpRight size={16}/></a></nav><a className="nav-cta desktop-contact" href="mailto:bhargav.d.kacha@gmail.com">Let’s talk <ArrowUpRight size={16}/></a><button className="menu-toggle" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen ? <X size={21}/> : <Menu size={21}/>}</button></header>
-    <main id="top"><section className="hero wrap"><div className="hero-copy"><p className="eyebrow"><i/> SENIOR SOFTWARE DEVELOPER · AHMEDABAD, INDIA</p><h1>Bhargav D. Kacha</h1><h2 className="hero-role">Senior Full Stack Developer | PHP | Laravel | MySQL | PostgreSQL | REST API Development</h2><p className="hero-statement">Building scalable web applications and reliable backend systems.</p><p className="lead">Senior Laravel Developer with 7+ years of experience architecting, developing, and maintaining scalable web applications using PHP, Laravel, MySQL, and PostgreSQL, alongside production experience with CodeIgniter, Symfony, React, Next.js, NestJS, and Vue 3. My work includes system design, RESTful APIs, integrations, queue processing, Redis caching, database optimization, and AWS and Azure deployments.</p><p className="lead second">Experienced across e-commerce, event ticketing, marketplace automation, and project management, with a focus on maintainable software and dependable production systems.</p><div className="actions"><a className="button primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="button secondary" href={resumeUrl} download="Bhargav_D_Kacha_Sr_Software_Developer.pdf"><Download size={16}/> Download resume</a></div><div className="hero-meta"><span><MapPin size={15}/> Ahmedabad, India</span><span><b>7+</b> years experience</span><span>Senior Software Developer</span></div></div><aside className="hero-card"><p className="card-name">Bhargav D. Kacha</p><p className="card-label">CURRENTLY</p><h2>Senior Software Developer</h2><p>EsparkBiz Technologies Pvt. Ltd.</p><div className="card-rule"/><p className="card-label">FOCUS AREAS</p><div className="chips"><span>Laravel</span><span>PHP</span><span>System design</span><span>Full stack</span></div><a href="mailto:bhargav.d.kacha@gmail.com" className="card-link">Open to a conversation <ArrowUpRight size={16}/></a></aside></section>
-    <section id="about" className="section wrap"><SectionTitle eyebrow="A LITTLE ABOUT ME" title="Thoughtful engineering, built to last."/><div className="about-grid"><p className="about-text">I’m a software developer based in Ahmedabad, Gujarat, with over 7 years of professional experience in web application development. I specialize in PHP and Laravel, with experience in CodeIgniter, Symfony, React, Next.js, NestJS, and Vue 3.<br/><br/>I’ve worked on e-commerce platforms, event ticketing systems, marketplace automation, fleet management, and project management solutions. My work spans backend architecture, APIs, database design, integrations, asynchronous processing, performance optimization, and cloud deployments.</p><div className="skill-grid">{Object.entries(skills).map(([k,v])=><article className="skill-card" key={k}><h3>{k}</h3><p>{v}</p></article>)}</div></div></section>
-    <section id="experience" className="section tinted"><div className="wrap"><SectionTitle eyebrow="CAREER" title="Experience that compounds."/><div className="timeline">{jobs.map(([company,title,date,desc])=><article className="job" key={company}><div className="job-date">{date}</div><div><h3>{title}</h3><h4>{company}</h4><p>{desc}</p></div></article>)}</div></div></section>
-    <section id="projects" className="section wrap"><SectionTitle eyebrow="SELECTED WORK" title="Projects with real-world purpose."/><div className="project-grid">{projects.map(([name,desc,tech,url],i)=><article className="project" key={name}><div className="project-top"><span>0{i+1}</span>{url&&<a href={url} target="_blank" rel="noreferrer" aria-label={`Visit ${name}`}><ArrowUpRight size={18}/></a>}</div><h3>{name}</h3><p>{desc}</p><div className="project-tech">{tech}</div></article>)}</div></section>
-    <section className="section tinted"><div className="wrap"><SectionTitle eyebrow="HOW I HELP" title="Engineering expertise."/><div className="expertise">{expertise.map((x,i)=><div key={x}><span>{String(i+1).padStart(2,"0")}</span>{x}</div>)}</div></div></section>
-    <section className="section wrap education"><div><SectionTitle eyebrow="EDUCATION" title="A foundation in technology."/><p><b>Bachelor of Engineering in Information Technology</b><br/>LE College, Morbi · CGPA 7.3</p></div><div className="edu-small"><p><b>Higher Secondary Certificate (HSC)</b><br/>Shree S V Virani High School (GSEB) · 65%</p><p><b>Secondary School Certificate (SSC)</b><br/>Om Vidhyalay (GSEB) · 78%</p></div></section>
-    <section id="contact" className="contact"><div className="wrap contact-inner"><div><p className="eyebrow">LET’S CONNECT</p><h2>Have a project or<br/>a challenge in mind?</h2><p>I’d be happy to connect about an interesting project, a technical challenge, or an opportunity.</p></div><div className="contact-links"><a href="mailto:bhargav.d.kacha@gmail.com"><Mail size={18}/> bhargav.d.kacha@gmail.com</a><a href="tel:+919512172028"><Phone size={18}/> +91 9512172028</a><span><MapPin size={18}/> Ahmedabad, Gujarat, India</span><a href="https://linkedin.com/in/bhargav-d-kacha" target="_blank" rel="noreferrer"><Linkedin size={18}/> LinkedIn <ArrowUpRight size={15}/></a><a href="https://github.com/bhargav-d-kacha" target="_blank" rel="noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={15}/></a></div></div><footer className="wrap"><span>© {new Date().getFullYear()} Bhargav D. Kacha</span><a href="#top">Back to top ↑</a></footer></section></main></>;
+  const [filter, setFilter] = useState<string | null>(null);
+  const current = useScrollEffects();
+  const main = [...clientProjects, ...featuredProjects];
+  const all = [...main, ...moreProjects];
+  // Projects that use the chosen technology move to the front.
+  const ordered = (list: Project[]) => (filter ? [...list].sort((a, b) => Number(uses(b, filter)) - Number(uses(a, filter))) : list);
+  const choose = (next: string | null) => {
+    if (!document.startViewTransition || reducedMotion()) setFilter(next);
+    // A quick second click skips the running transition, which rejects `ready`; the filter still applies.
+    else document.startViewTransition(() => flushSync(() => setFilter(next))).ready.catch(() => {});
+  };
+  const matches = filter ? all.filter((p) => uses(p, filter)).length : all.length;
+
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <div className="progress" aria-hidden="true" />
+      <div className="bar">
+        <div className="wrap bar-inner">
+          <a className="brand" href="#main">{person.name}</a>
+          <nav id="site-nav" className={menuOpen ? "open" : undefined} aria-label="Main">
+            {LINKS.map(([label, href]) => <a key={href} href={href} aria-current={current === href ? "true" : undefined} onClick={() => setMenuOpen(false)}>{label}</a>)}
+          </nav>
+          <button type="button" className="menu" aria-controls="site-nav" aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      <main id="main">
+        <section className="hero band" aria-labelledby="name">
+          <div className="wrap hero-grid">
+            <div className="hero-text">
+              <p className="role">{person.title}</p>
+              <h1 id="name">{person.name}</h1>
+              <p className="stack">{person.stack}</p>
+              <address>
+                <span>{person.location}</span>
+                <a href={person.phoneHref}>{person.phone}</a>
+                <a href={`mailto:${person.email}`}>{person.email}</a>
+              </address>
+              <div className="actions">
+                <a className="button primary" href={resumeUrl} download={RESUME_NAME}><Download size={18} aria-hidden="true" />Download resume (PDF)</a>
+                <a className="button" href="#projects">View projects</a>
+              </div>
+            </div>
+            <Portrait />
+          </div>
+        </section>
+
+        <section id="about" className="section">
+          <div className="wrap">
+            <h2>Professional Summary</h2>
+            <div className="about"><Years /><p><Rich text={summary} /></p></div>
+          </div>
+        </section>
+
+        <section className="section band" aria-label="Highlights">
+          <div className="wrap"><Highlights /></div>
+        </section>
+
+        <section id="projects" className="section">
+          <div className="wrap">
+            <h2>Key Client Projects &amp; Featured Code</h2>
+            <div className="filters" role="group" aria-label="Highlight projects by technology">
+              <button type="button" aria-pressed={filter === null} onClick={() => choose(null)}>All</button>
+              {FILTERS.map((t) => (
+                <button type="button" key={t} aria-pressed={filter === t} onClick={() => choose(filter === t ? null : t)}>{t}</button>
+              ))}
+            </div>
+            <p className="sr-only" role="status">{filter ? `${matches} of ${all.length} projects use ${filter}` : ""}</p>
+            <div className="projects">{ordered(main).map((p) => <ProjectCard key={p.name} project={p} filter={filter} />)}</div>
+            <h2 className="more">More Projects</h2>
+            <div className="projects">{ordered(moreProjects).map((p) => <ProjectCard key={p.name} project={p} filter={filter} />)}</div>
+          </div>
+        </section>
+
+        <section id="skills" className="section band">
+          <div className="wrap">
+            <h2>Technical Skills</h2>
+            <dl className="skills">
+              {skills.map(([group, items, strong], i) => {
+                const Icon = SKILL_ICONS[i];
+                return (
+                  <div className="skill" key={group}>
+                    <dt><Icon size={26} strokeWidth={1.6} aria-hidden="true" />{group}</dt>{" "}
+                    <dd><strong>{items.slice(0, strong).join(", ")}</strong>, {items.slice(strong).join(", ")}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
+        </section>
+
+        <section id="experience" className="section">
+          <div className="wrap">
+            <h2>Professional Experience</h2>
+            {jobs.map((j) => (
+              <article className="job" key={j.start}>
+                <header>
+                  <h3>{j.title}</h3>
+                  <p>{j.company}, {j.place}</p>
+                  <p className="dates">{j.dates}</p>
+                </header>
+                <Points items={j.points} />
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" className="section band">
+        <div className="wrap closing">
+          <section aria-labelledby="education">
+            <h2 id="education">Education</h2>
+            <div className="school">
+              <GraduationCap size={32} strokeWidth={1.6} aria-hidden="true" />
+              <div><h3>{education.degree}</h3><p>{education.school}</p><p>{education.score}</p></div>
+            </div>
+          </section>
+          <section aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact</h2>
+            <ul className="contact">
+              <li><a href={`mailto:${person.email}`}><Mail size={20} aria-hidden="true" />{person.email}</a></li>
+              <li><a href={person.phoneHref}><Phone size={20} aria-hidden="true" />{person.phone}</a></li>
+              <li><a href={person.linkedin} target="_blank" rel="noreferrer"><Linkedin size={20} aria-hidden="true" />linkedin.com/in/bhargav-d-kacha</a></li>
+              <li><a href={person.github} target="_blank" rel="noreferrer"><Github size={20} aria-hidden="true" />github.com/bhargav-d-kacha</a></li>
+            </ul>
+          </section>
+        </div>
+      </footer>
+    </>
+  );
 }
