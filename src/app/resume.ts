@@ -80,6 +80,15 @@ export const clientProjects: Project[] = [
 
 export const featuredProjects: Project[] = [
   {
+    name: "SpendWise AI", kind: "AI Expense Tracker", url: "https://ai-expense-tracker-laravel.vercel.app", linkText: "ai-expense-tracker-laravel.vercel.app",
+    repo: "https://github.com/bhargav-d-kacha/ai-expense-tracker-laravel",
+    tech: ["PHP", "Laravel 13", "Laravel AI SDK", "Laravel MCP", "Vue.js 3", "TypeScript", "Inertia.js", "PostgreSQL", "Tailwind CSS", "Docker"],
+    points: [
+      { label: "AI Chat and Bill Scan", text: "Turns a chat message or bill photo into an expense draft that ==saves only after approval==." },
+      { label: "Reliable Totals", text: "**Laravel calculates every total** and rejects amounts the AI invents; **row locking** stops double saves." },
+    ],
+  },
+  {
     name: "ResolveDesk", kind: "AI Support Desk with RAG", url: "https://resolvedesk-taupe.vercel.app", linkText: "resolvedesk-taupe.vercel.app",
     repo: "https://github.com/bhargav-d-kacha/laravel-rag-support-desk",
     tech: ["PHP", "Laravel 13", "Laravel AI SDK", "Laravel MCP", "Laravel Boost", "Vue.js 3", "TypeScript", "PostgreSQL", "Google Gemini", "Docker"],

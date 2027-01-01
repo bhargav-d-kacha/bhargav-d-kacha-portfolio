@@ -153,6 +153,11 @@ mark[data-wait] { background-size: 0 100%; }
 .tech { color: var(--leaf); font-weight: 600; font-size: .97rem; margin: 6px 0 16px; }
 .hit { background: var(--leaf); color: #0c1a0a; padding: 1px 6px; border-radius: 3px; }
 .project-links { margin-top: auto; padding-top: 24px; }
+/* An odd last card fills the row, with its drawing beside the text. */
+@media (min-width: 801px) {
+  .project:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .project:last-child:nth-child(odd) .shelf { display: grid; align-items: center; padding: 22px; background: linear-gradient(90deg, var(--slate) 55%, transparent 55%); }
+}
 .t-main { fill: var(--t); }
 .t-soft { fill: #3b474b; }
 .t-text { fill: #cfd8d6; }

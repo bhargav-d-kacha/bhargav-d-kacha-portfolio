@@ -28,14 +28,14 @@ const { person, education } = r;
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <title>${esc(`${person.name} - ${person.title} (${person.stack})`)}</title>
 <style>
-@page { size: A4; margin: 21pt 34pt 18pt; }
+@page { size: A4; margin: 17pt 34pt 14pt; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font: 8.5pt/10.3pt "Liberation Sans", Arial, sans-serif; color: #1f2430; -webkit-print-color-adjust: exact; }
+body { font: 8.5pt/10.05pt "Liberation Sans", Arial, sans-serif; color: #1f2430; -webkit-print-color-adjust: exact; }
 a { color: #1c4fc3; text-decoration: none; }
 h1 { font-size: 20pt; line-height: 23pt; color: #111a33; }
 .role { font-size: 9.6pt; line-height: 14pt; font-weight: 700; color: #1f3f94; white-space: nowrap; }
 .contact { font-size: 8.5pt; line-height: 11pt; white-space: nowrap; padding: 1pt 0 4pt; border-bottom: 1.5pt solid #1f3f94; }
-h2 { font-size: 10pt; line-height: 12pt; letter-spacing: .5pt; text-transform: uppercase; color: #1f3f94; border-bottom: .75pt solid #b9c5dd; padding-bottom: 1.5pt; margin: 4pt 0 2pt; }
+h2 { font-size: 10pt; line-height: 12pt; letter-spacing: .5pt; text-transform: uppercase; color: #1f3f94; border-bottom: .75pt solid #b9c5dd; padding-bottom: 1.5pt; margin: 3.5pt 0 1.5pt; }
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5pt; margin-top: 3pt; }
 .cards div { background: #f8f9fc; border: .5pt solid #d5dcec; border-left: 2.25pt solid #1f3f94; padding: 2pt 5pt; }
 .cards b { display: block; font-size: 9.4pt; line-height: 12pt; color: #111a33; }

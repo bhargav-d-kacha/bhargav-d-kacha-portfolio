@@ -163,8 +163,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState<string | null>(null);
   const current = useScrollEffects();
-  const main = [...clientProjects, ...featuredProjects];
-  const all = [...main, ...moreProjects];
+  const all = [...clientProjects, ...featuredProjects, ...moreProjects];
   // Projects that use the chosen technology move to the front.
   const ordered = (list: Project[]) => (filter ? [...list].sort((a, b) => Number(uses(b, filter)) - Number(uses(a, filter))) : list);
   const choose = (next: string | null) => {
@@ -226,7 +225,7 @@ export default function App() {
 
         <section id="projects" className="section">
           <div className="wrap">
-            <h2>Key Client Projects &amp; Featured Code</h2>
+            <h2>Key Client Projects</h2>
             <div className="filters" role="group" aria-label="Highlight projects by technology">
               <button type="button" aria-pressed={filter === null} onClick={() => choose(null)}>All</button>
               {FILTERS.map((t) => (
@@ -234,7 +233,9 @@ export default function App() {
               ))}
             </div>
             <p className="sr-only" role="status">{filter ? `${matches} of ${all.length} projects use ${filter}` : ""}</p>
-            <div className="projects">{ordered(main).map((p) => <ProjectCard key={p.name} project={p} filter={filter} />)}</div>
+            <div className="projects">{ordered(clientProjects).map((p) => <ProjectCard key={p.name} project={p} filter={filter} />)}</div>
+            <h2 className="more">Featured Projects &amp; Code</h2>
+            <div className="projects">{ordered(featuredProjects).map((p) => <ProjectCard key={p.name} project={p} filter={filter} />)}</div>
             <h2 className="more">More Projects</h2>
             <div className="projects">{ordered(moreProjects).map((p) => <ProjectCard key={p.name} project={p} filter={filter} />)}</div>
           </div>

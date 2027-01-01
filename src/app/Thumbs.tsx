@@ -94,6 +94,39 @@ function Answer() {
   );
 }
 
+// A chat message becomes an expense card, which counts in the chart once approved.
+function Expense() {
+  return (
+    <>
+      <g className="a-in" style={wait(0.3)}>
+        <path className="t-soft" d="M30 20 h104 a8 8 0 0 1 8 8 v18 a8 8 0 0 1 -8 8 h-88 l-12 10 v-10 h-4 a8 8 0 0 1 -8 -8 v-18 a8 8 0 0 1 8 -8 z" />
+        <rect className="t-text" x="34" y="34" width="52" height="6" rx="3" />
+        <rect className="t-main" x="92" y="34" width="34" height="6" rx="3" />
+      </g>
+      <g className="a-in" style={wait(0.9)}>
+        <rect className="t-card" x="22" y="78" width="136" height="80" rx="6" />
+        <circle className="t-soft" cx="42" cy="99" r="10" />
+        <rect className="t-text" x="60" y="92" width="40" height="5" rx="2.5" />
+        <rect className="t-soft" x="60" y="102" width="28" height="5" rx="2.5" />
+        <rect className="t-main" x="114" y="94" width="34" height="9" rx="3" />
+        <rect className="t-field" x="32" y="124" width="56" height="22" rx="5" />
+        <rect className="t-field" x="96" y="124" width="52" height="22" rx="5" />
+      </g>
+      <g className="a-in" style={wait(1.7)}>
+        <rect className="t-main" x="32" y="124" width="56" height="22" rx="5" />
+        <path className="t-tick" d="M53 135 l5 5 l10 -11" />
+      </g>
+      <path className="t-link a-draw" pathLength="1" style={wait(2)} d="M158 118 H184" />
+      <rect className="t-card" x="188" y="20" width="110" height="138" rx="6" />
+      <rect className="t-soft" x="200" y="32" width="46" height="6" rx="3" />
+      {[34, 52, 42, 78].map((h, i) => (
+        <rect key={i} className={`a-rise ${i === 3 ? "t-main" : "t-soft"}`} style={wait(i === 3 ? 2.4 : 0.5 + i * 0.15)} x={202 + i * 22} y={144 - h} width="15" height={h} rx="3" />
+      ))}
+      <path className="t-line" d="M198 145 H288" />
+    </>
+  );
+}
+
 // Products go into the cart, then the order is paid.
 function Store() {
   const picked = [1, 3, 5];
@@ -159,6 +192,7 @@ const thumbs: Record<string, [() => ReactElement, string]> = {
   "GW Electric": [Scan, "#52c5da"],
   Profitzon: [Pipeline, "#f58d56"],
   ResolveDesk: [Answer, "#a99bf5"],
+  "SpendWise AI": [Expense, "#5fd0a5"],
   "E-commerce Platform": [Store, "#f28bb0"],
   "Task Management System": [Board, "#7fb0ff"],
 };
