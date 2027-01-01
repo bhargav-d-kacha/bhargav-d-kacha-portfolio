@@ -91,10 +91,10 @@ export const featuredProjects: Project[] = [
   {
     name: "ResolveDesk", kind: "AI Support Desk with RAG", url: "https://resolvedesk-taupe.vercel.app", linkText: "resolvedesk-taupe.vercel.app",
     repo: "https://github.com/bhargav-d-kacha/laravel-rag-support-desk",
-    tech: ["PHP", "Laravel 13", "Laravel AI SDK", "Laravel MCP", "Laravel Boost", "Vue.js 3", "TypeScript", "PostgreSQL", "Google Gemini", "Docker"],
+    tech: ["PHP", "Laravel 13", "RAG", "Laravel AI SDK", "Laravel MCP", "Laravel Boost", "Vue.js 3", "TypeScript", "PostgreSQL", "Google Gemini", "Docker"],
     points: [
-      { label: "RAG with Sources", text: "Drafts replies only from company documents, with human approval. Built with AI-assisted development." },
-      { label: "Measured Quality", text: "**Vector search** found the correct passage for ==all 36 answerable test questions==; **100+ automated tests** run in CI." },
+      { label: "RAG with Sources", text: "Uses **Retrieval-Augmented Generation (RAG)** to draft replies only from company documents, with human approval. Built with AI-assisted development." },
+      { label: "Measured Quality", text: "**Vector search** found the correct passage for ==35 of 36 answerable test questions==; **automated tests** run in CI on every push." },
     ],
   },
 ];
