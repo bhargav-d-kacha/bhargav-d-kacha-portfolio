@@ -11,7 +11,7 @@ export type Job = { title: string; company: string; place: string; start: string
 export const person = {
   name: "Bhargav D Kacha",
   title: "Senior Full-Stack Developer",
-  stack: "PHP, Laravel, Node.js, NestJS, React.js, Next.js, Vue.js, Python, AWS, AI & RAG",
+  stack: "PHP, Laravel, MySQL,PostgreSQL, Vue.js 3, Next.js, React.js, Python, AWS, AI & RAG",
   location: "Ahmedabad, Gujarat, India",
   availability: "Remote | Immediate Joiner",
   phone: "+91 9512172028",
