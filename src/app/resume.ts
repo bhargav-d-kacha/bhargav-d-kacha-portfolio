@@ -34,9 +34,10 @@ export const highlights = [
 
 // The number is how many leading skills are bold, as in the resume.
 export const skills: [string, string[], number][] = [
-  ["Backend & APIs", ["PHP", "Laravel", "Node.js", "NestJS", "Python", "Symfony", "CodeIgniter", "REST API Design", "OAuth2", "JWT", "WebSockets"], 5],
-  ["Frontend", ["Vue.js 3", "React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "Pinia", "Redux", "Inertia.js", "Tailwind CSS", "HTML5", "CSS3"], 4],
-  ["AI & RAG", ["RAG", "Laravel AI SDK", "Laravel MCP (Model Context Protocol)", "Laravel Boost", "AWS Bedrock", "OCR", "Vector Search", "Embeddings", "Google Gemini API", "Cursor AI"], 6],
+  ["Backend & APIs", ["PHP", "Laravel", "Symfony", "CodeIgniter", "Node.js", "NestJS", "Python", "REST API Design", "OAuth2", "JWT", "WebSockets"], 7],
+  ["Frontend", ["Vue.js 3", "Next.js", "React.js", "TypeScript", "JavaScript (ES6+)", "Pinia", "Redux", "Inertia.js", "Tailwind CSS", "HTML5", "CSS3"], 4],
+  ["AI & RAG", ["RAG", "Laravel AI SDK", "Laravel MCP (Model Context Protocol)", "Laravel Boost", "AWS Bedrock", "OCR", "Vector Search", "Embeddings", "Google Gemini API"], 6],
+  ["AI Tools", ["Cursor AI", "OpenAI ChatGPT", "Claude", "Codex"], 4],
   ["Databases & Performance", ["MySQL", "PostgreSQL", "MongoDB", "Redis", "Laravel Clockwork", "Indexing", "Query Optimization", "Row Locking"], 5],
   ["Cloud & DevOps", ["AWS (EC2, S3, RDS, IAM, CloudWatch)", "GCP (Cloud SQL, Cloud Storage)", "Docker", "CI/CD", "GitHub Actions", "Nginx", "Git"], 4],
   ["Integrations (8 third-party APIs)", ["Stripe", "Amazon SP-API", "Facebook Graph API", "Google Analytics API", "Sage", "Miter", "Keepa", "Doba"], 4],

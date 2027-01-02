@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
-import {
+import { Bot,
   ArrowUpRight, BrainCircuit, Cloud, Database, Download, FlaskConical, Github, GraduationCap, Linkedin, Mail, Menu,
   MonitorSmartphone, Pause, Phone, Play, Plug, Server, X,
 } from "lucide-react";
@@ -16,7 +16,7 @@ import {
 const RESUME_NAME = "Bhargav_D_Kacha_Senior_Full_Stack_Developer_Resume.pdf";
 const FILTERS = ["PHP", "Laravel", "Node.js", "NestJS", "React.js", "Next.js", "Vue.js", "Python", "PostgreSQL", "MySQL", "Redis", "AWS"];
 const LINKS = [["About", "#about"], ["Projects", "#projects"], ["Skills", "#skills"], ["Experience", "#experience"], ["Contact", "#contact"]];
-const SKILL_ICONS = [Server, MonitorSmartphone, BrainCircuit, Database, Cloud, Plug, FlaskConical];
+const SKILL_ICONS = [Server, MonitorSmartphone, BrainCircuit, Bot, Database, Cloud, Plug, FlaskConical];
 
 const uses = (project: Project, tech: string) => project.tech.some((t) => t.startsWith(tech));
 
@@ -250,7 +250,7 @@ export default function App() {
                 return (
                   <div className="skill" key={group}>
                     <dt><Icon size={26} strokeWidth={1.6} aria-hidden="true" />{group}</dt>{" "}
-                    <dd><strong>{items.slice(0, strong).join(", ")}</strong>, {items.slice(strong).join(", ")}</dd>
+                    <dd><strong>{items.slice(0, strong).join(", ")}</strong>{items.length > strong && `, ${items.slice(strong).join(", ")}`}</dd>
                   </div>
                 );
               })}
