@@ -234,7 +234,7 @@ export default function App() {
             </div>
             <p className="sr-only" role="status">{filter ? `${matches} of ${all.length} projects use ${filter}` : ""}</p>
             <div className="projects">{ordered(clientProjects).map((p) => <ProjectCard key={p.name} project={p} filter={filter} />)}</div>
-            <h2 className="more">Featured Projects &amp; Code</h2>
+            <h2 className="more">AI-Integrated Projects</h2>
             <div className="projects">{ordered(featuredProjects).map((p) => <ProjectCard key={p.name} project={p} filter={filter} />)}</div>
             <h2 className="more">More Projects</h2>
             <div className="projects">{ordered(moreProjects).map((p) => <ProjectCard key={p.name} project={p} filter={filter} />)}</div>

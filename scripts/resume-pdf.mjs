@@ -53,7 +53,7 @@ ul { list-style: disc; padding-left: 9.5pt; }
 ${section("Professional Summary", `<p>${rich(r.summary)}</p><div class="cards">${r.highlights.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>`)}
 ${section("Technical Skills", r.skills.map(([group, items, n]) => `<p><b>${esc(group)}:</b> ${[...items.slice(0, n).map(strongSkill), ...items.slice(n).map(esc)].join(", ")}</p>`).join(""))}
 ${section("Key Client Projects", r.clientProjects.map(project).join(""))}
-${section("Featured Projects & Code", r.featuredProjects.map(project).join(""))}
+${section("AI-Integrated Projects", r.featuredProjects.map(project).join(""))}
 ${section("Professional Experience", r.jobs.map((j) => `<h3 class="job"><span><b>${esc(j.title)}</b> | ${esc(j.company)}, ${esc(j.place)}</span> <i>${esc(j.dates)}</i></h3>${points(j.points)}`).join(""))}
 ${section("Education", `<p><b>${esc(education.degree)}</b> | ${esc(education.school)} | ${esc(education.score)}</p>`)}
 </body></html>`;
