@@ -14,7 +14,7 @@ import {
 } from "./resume";
 
 const RESUME_NAME = "Bhargav_D_Kacha_Senior_Full_Stack_Developer_Resume.pdf";
-const FILTERS = ["PHP", "Laravel", "Node.js", "NestJS", "React.js", "Next.js", "Vue.js", "Python", "PostgreSQL", "MySQL", "Redis", "AWS"];
+const FILTERS = ["PHP", "Laravel", "MySQL", "Vue.js", "Next.js", "React.js", "PostgreSQL", "Python", "NestJS", "Node.js", "Redis", "AWS"];
 const LINKS = [["About", "#about"], ["Projects", "#projects"], ["Skills", "#skills"], ["Experience", "#experience"], ["Contact", "#contact"]];
 const SKILL_ICONS = [Server, MonitorSmartphone, BrainCircuit, Bot, Database, Cloud, Plug, FlaskConical];
 
@@ -89,7 +89,7 @@ function tilt(e: PointerEvent<HTMLElement>) {
   card.style.setProperty("--lean-y", `${((x - 0.5) * 6).toFixed(2)}deg`);
 }
 
-const ORBIT = ["PHP", "Laravel", "Node.js", "React.js", "Python", "Next.js", "NestJS", "Vue.js", "AWS"];
+const ORBIT = ["PHP", "Laravel", "MySQL", "Vue.js", "Next.js", "React.js", "PostgreSQL", "Python", "NestJS", "AWS"];
 
 // Labels come from CSS (data-label), so the technologies are not repeated in the page text.
 function Portrait() {

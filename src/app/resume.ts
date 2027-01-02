@@ -11,7 +11,7 @@ export type Job = { title: string; company: string; place: string; start: string
 export const person = {
   name: "Bhargav D Kacha",
   title: "Senior Full-Stack Developer",
-  stack: "PHP, Laravel, MySQL,PostgreSQL, Vue.js 3, Next.js, React.js, Python, AWS, AI & RAG",
+  stack: "PHP, Laravel, MySQL, Vue.js 3, Next.js, React.js, PostgreSQL, Python, NestJS, AWS, AI & RAG",
   location: "Ahmedabad, Gujarat, India",
   availability: "Remote | Immediate Joiner",
   phone: "+91 9512172028",
@@ -23,7 +23,7 @@ export const person = {
 };
 
 export const summary =
-  "Senior Full-Stack Developer with **7+ years of experience** building multi-tenant SaaS, event ticketing and Amazon marketplace platforms with **PHP, Laravel, Node.js, NestJS, React.js, Next.js and Vue.js**. Strong in high-traffic REST APIs, Redis caching, queues, safe concurrent transactions and **Python automation**. Leads a 3-member team and builds AI features with **AWS Bedrock, OCR and Retrieval-Augmented Generation (RAG)**.";
+  "Senior Full-Stack Developer with **7+ years of experience** building multi-tenant SaaS, event ticketing and Amazon marketplace platforms with **PHP, Laravel, Vue.js, Next.js, React.js, Node.js and NestJS**. Strong in high-traffic REST APIs, Redis caching, queues, safe concurrent transactions and **Python automation**. Leads a 3-member team and builds AI features with **AWS Bedrock, OCR and Retrieval-Augmented Generation (RAG)**.";
 
 export const highlights = [
   ["No Duplicate Payments", "Stripe with Idempotency Key"],
